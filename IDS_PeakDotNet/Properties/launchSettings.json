@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "プロファイル 1": {
+      "commandName": "Executable",
+      "executablePath": "C:\\SVision\\Debug\\net8.0-windows7.0\\SVision.exe",
+      "workingDirectory": "C:\\SVision\\Debug\\net8.0-windows7.0"
+    }
+  }
+}

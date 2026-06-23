@@ -1,0 +1,65 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows7.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SONY.SVision</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <ProduceReferenceAssembly>True</ProduceReferenceAssembly>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <OutputPath>C:\SVision\Debug\net8.0-windows7.0\PlugIn\ImageInput\</OutputPath>
+    <Optimize>False</Optimize>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <OutputPath>C:\SVision\Release\net8.0-windows7.0\PlugIn\ImageInput\</OutputPath>
+    <Optimize>True</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <Reference Include="SVisionCore">
+      <HintPath>C:\SVision\Debug\net8.0-windows7.0\SVisionCore.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <Reference Include="SVisionCore">
+      <HintPath>C:\SVision\Release\net8.0-windows7.0\SVisionCore.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ids_peak_dotnet">
+      <HintPath>..\..\..\..\Program Files\IDS\ids_peak\generic_sdk\api\binding\dotnet\x86_64\ids_peak_dotnet.dll</HintPath>
+    </Reference>
+    <Reference Include="ids_peak_ipl_dotnet">
+      <HintPath>..\..\..\..\Program Files\IDS\ids_peak\generic_sdk\ipl\binding\dotnet\x86_64\ids_peak_ipl_dotnet.dll</HintPath>
+    </Reference>
+    <Reference Include="ids_peak_ipl_extension_dotnet">
+      <HintPath>..\..\..\..\Program Files\IDS\ids_peak\generic_sdk\api\binding\dotnet\x86_64\ids_peak_ipl_extension_dotnet.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <!--
+  <Target Name="CopyDependenciesX64" BeforeTargets="Build" Condition="'$(Platform)'=='x64'">
+    <ItemGroup>
+        <DependenciesX64 Include="$(IDS_PEAK_GENERIC_SDK_PATH)/api\binding\dotnet\x86_64\ids_peak_dotnet_interface.dll" />
+        <DependenciesX64 Include="$(IDS_PEAK_GENERIC_SDK_PATH)/api\lib\x86_64\*.dll" />
+        <DependenciesX64 Include="$(IDS_PEAK_GENERIC_SDK_PATH)/ipl\binding\dotnet\x86_64\ids_peak_ipl_dotnet_interface.dll" />
+        <DependenciesX64 Include="$(IDS_PEAK_GENERIC_SDK_PATH)/ipl\lib\x86_64\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(DependenciesX64)" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
+    </Target>
+    -->
+  </Project>
